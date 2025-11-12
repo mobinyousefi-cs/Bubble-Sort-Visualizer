@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bubble-sort-visualizer"
+version = "0.1.0"
+description = "Interactive Bubble Sort visualizer implemented with pygame."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Mobin Yousefi" }
+]
+keywords = ["sorting", "visualization", "pygame", "bubble sort", "algorithms"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Education",
+  "Topic :: Education",
+  "Topic :: Games/Entertainment",
+  "Topic :: Software Development :: Libraries :: pygame",
+]
+
+dependencies = [
+  "pygame>=2.5.0",
+]
+
+[project.scripts]
+"bubble-sort-visualizer" = "bubble_sort_visualizer.main:run"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra"
+testpaths = ["tests"]
